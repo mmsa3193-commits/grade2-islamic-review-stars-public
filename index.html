@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a1656">
+<title>رحلة نجوم الدراسات الإسلامية</title>
+<link rel="icon" href="assets/img/fluent/glowing-star.png">
+<link rel="apple-touch-icon" href="assets/img/fluent/glowing-star.png">
+<link rel="preload" href="assets/fonts/baloo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div class="bg-soft"></div>
+
+    <!-- الشريط العلوي -->
+    <header id="topbar" class="hidden">
+      <div class="brand"><img src="assets/img/fluent/glowing-star.png" alt="">رحلة نجوم الدراسات الإسلامية</div>
+      <button class="chip class-chip" id="class-chip" title="تغيير الفصل"></button>
+      <span class="chip student-chip hidden" id="student-chip"><img src="assets/img/fluent/crown.png" alt=""><span id="student-name"></span><button class="x" id="student-clear" aria-label="إلغاء اختيار الطالبة">✕</button></span>
+      <div class="spacer"></div>
+      <button class="chip jar-chip" id="jar-chip" title="صندوق النجوم"><img src="assets/img/fluent/star.png" alt=""><span id="jar-count">0</span></button>
+      <button class="icon-btn" id="btn-repeat" title="إعادة كلام نجمة" aria-label="إعادة"><svg viewBox="0 0 24 24" fill="none" stroke="#7c4dff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+      <button class="icon-btn" id="btn-mute" title="كتم الصوت" aria-label="كتم"><svg viewBox="0 0 24 24" fill="#7c4dff"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="#7c4dff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#7c4dff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" id="btn-teacher" title="لوحة المعلمة" aria-label="لوحة المعلمة"><svg viewBox="0 0 24 24" fill="none" stroke="#7c4dff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="icon-btn" id="btn-home" title="خريطة المغامرة" aria-label="الرئيسة"><img src="assets/img/fluent/house.png" alt=""></button>
+    </header>
+
+    <!-- 0) شاشة اللمس الأولى (لتفعيل الصوت في المتصفح) -->
+    <section class="screen active" id="s-splash">
+      <div class="sky" id="sky0"></div>
+      <div class="splash-inner">
+        <h1>رحلة <span>نجوم</span> الدراسات الإسلامية</h1>
+        <button class="tap-start" id="tap-start" aria-label="ابدئي"><span><img src="assets/img/fluent/glowing-star.png" alt=""><br>المسي هنا</span></button>
+        <div class="splash-note">الصف الثاني الابتدائي • مراجعة تفاعلية مع الروبوت نجمة</div>
+      </div>
+    </section>
+
+    <!-- 1) الافتتاحية السينمائية -->
+    <section class="screen" id="s-intro">
+      <div class="scene sc1" id="intro-sc1"><img src="assets/img/scenes/01-welcome.webp" alt="نجمة ترحّب بالطالبات في غرفة القراءة"></div>
+      <div class="scene sc2" id="intro-sc2"><img src="assets/img/scenes/05-title.webp" alt="نجمة تقدّم لوحة عنوان الرحلة"></div>
+      <div class="sky intro-sparkles" id="sky1"></div>
+      <div class="bubble" id="intro-bubble"></div>
+      <h1 class="intro-title" id="intro-title"></h1>
+      <div class="intro-actions" id="intro-actions">
+        <button class="btn gold" id="btn-begin"><img src="assets/img/fluent/sparkles.png" alt="">ابدئي المغامرة</button>
+      </div>
+      <button class="skip" id="btn-skip">تخطّي ⟵</button>
+    </section>
+
+    <!-- 2) الفصول الثلاثة -->
+    <section class="screen" id="s-classes">
+      <div class="sky" id="sky2"></div>
+      <div class="classes-head"><h2>اختاري فصلكِ يا معلّمتي</h2><p>لكلّ فصلٍ أسماؤه ونجومه وسجلّه المستقلّ</p></div>
+      <div class="class-cards" id="class-cards"></div>
+      <div class="classes-foot">🔒 الأسماء والنتائج محفوظة على هذا الجهاز فقط</div>
+    </section>
+
+    <!-- 3) خريطة المغامرة -->
+    <section class="screen with-bar" id="s-hub">
+      <div id="hub-najma-slot"></div>
+      <div class="bubble" id="hub-bubble"></div>
+      <div class="hub-grid" id="hub-grid"></div>
+    </section>
+
+    <!-- 4) عجلة الأسماء -->
+    <section class="screen with-bar" id="s-names">
+      <h2 class="screen-title"><img src="assets/img/fluent/crown.png" alt="">عجلة الأسماء <small>لا يتكرّر اسمٌ حتى تشارك الجميع</small></h2>
+      <div class="wheel-wrap" id="names-wheel-wrap">
+        <svg class="wheel-pointer" viewBox="0 0 84 100"><path d="M42 98 L10 34 A36 36 0 1 1 74 34 Z" fill="#ffc83d" stroke="#e9a21f" stroke-width="4"/><path d="M42 18 l6 12 13 2-9.5 9 2.3 13-11.8-6.2L30.2 54l2.3-13-9.5-9 13-2z" fill="#fff"/></svg>
+        <canvas id="names-wheel" width="1400" height="1400"></canvas>
+        <button class="wheel-hub" id="names-spin">أديري!</button>
+      </div>
+      <div class="wheel-side">
+        <div class="panel">
+          <h3><img src="assets/img/fluent/glowing-star.png" alt="">مشاركات هذه الجولة</h3>
+          <div class="progress"><i id="names-progress"></i></div>
+          <p class="muted" id="names-progress-text"></p>
+        </div>
+        <div class="panel">
+          <h3><img src="assets/img/fluent/bulb.png" alt="">بعد اختيار الطالبة</h3>
+          <p class="muted" style="margin:0;line-height:1.7">تظهر بطاقتها، ثم تختار المعلمة: عجلة الأسئلة أو ظرف مفاجأة أو سؤال نجمة. النجوم التي تكسبها تُضاف لها وللصندوق.</p>
+        </div>
+        <div class="row">
+          <button class="btn sm ghost" id="names-reset">جولة جديدة</button>
+          <button class="btn sm ghost" id="names-edit">تعديل الأسماء</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) عجلة الأسئلة -->
+    <section class="screen with-bar" id="s-qwheel">
+      <h2 class="screen-title"><img src="assets/img/fluent/question.png" alt="">عجلة الأسئلة</h2>
+      <div class="wheel-wrap" id="q-wheel-wrap">
+        <svg class="wheel-pointer" viewBox="0 0 84 100"><path d="M42 98 L10 34 A36 36 0 1 1 74 34 Z" fill="#3fd6ad" stroke="#17a884" stroke-width="4"/><path d="M42 18 l6 12 13 2-9.5 9 2.3 13-11.8-6.2L30.2 54l2.3-13-9.5-9 13-2z" fill="#fff"/></svg>
+        <canvas id="q-wheel" width="1400" height="1400"></canvas>
+        <button class="wheel-hub" id="q-spin">أديري!</button>
+      </div>
+      <div class="wheel-side">
+        <div class="panel">
+          <h3><img src="assets/img/fluent/books.png" alt="">اختاري المادة</h3>
+          <div class="seg-filter" id="q-filter"></div>
+        </div>
+        <div class="panel">
+          <h3><img src="assets/img/fluent/puzzle.png" alt="">ماذا تعرض العجلة؟</h3>
+          <p class="muted" style="margin:0;line-height:1.7" id="q-wheel-desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) أظرف المفاجآت -->
+    <section class="screen with-bar" id="s-envelopes">
+      <h2 class="screen-title"><img src="assets/img/fluent/love-letter.png" alt="">أظرف المفاجآت</h2>
+      <div class="env-tools"><button class="btn sm ghost" id="env-shuffle"><img src="assets/img/fluent/sparkles.png" alt="">أظرف جديدة</button></div>
+      <div class="env-grid" id="env-grid"></div>
+      <div class="env-legend" id="env-legend"></div>
+    </section>
+
+    <!-- 7) نجمة تسأل -->
+    <section class="screen with-bar" id="s-asks">
+      <div class="asks-najma" id="asks-najma-slot"></div>
+      <div class="asks-filter seg-filter" id="asks-filter"></div>
+      <div class="asks-area" id="asks-area"></div>
+    </section>
+
+    <!-- 8) اسألي نجمة -->
+    <section class="screen with-bar" id="s-ask">
+      <div class="ask-najma" id="ask-najma-slot"></div>
+      <div class="chat" id="chat"></div>
+      <div class="ask-cards" id="ask-cards"></div>
+      <form class="ask-input" id="ask-form" autocomplete="off">
+        <input id="ask-text" type="text" placeholder="اكتبي سؤالكِ لنجمة هنا..." maxlength="120" enterkeyhint="send">
+        <button type="submit" class="btn sm">اسألي</button>
+        <button type="button" class="mic-btn" id="mic-btn" title="اسألي بصوتكِ"><img src="assets/img/fluent/mic.png" alt="ميكروفون"></button>
+      </form>
+    </section>
+
+    <!-- 9) ساحة التحديات -->
+    <section class="screen with-bar" id="s-challenges">
+      <h2 class="screen-title"><img src="assets/img/fluent/trophy.png" alt="">ساحة التحديات</h2>
+      <div class="ch-grid" id="ch-grid"></div>
+    </section>
+
+    <!-- 10) شاشة لعبة عامة (اكتشفي الخطأ / اختاري الصورة / رتبي البطاقات) -->
+    <section class="screen with-bar" id="s-game">
+      <h2 class="screen-title" id="game-title"></h2>
+      <div class="game-bar"><span class="score-pill"><img src="assets/img/fluent/star.png" alt=""><span id="game-score">0</span></span>
+        <button class="btn sm ghost" id="game-next">التالي ⟵</button></div>
+      <div class="game-area" id="game-area"></div>
+    </section>
+
+    <!-- 11) تحدي الدقيقة -->
+    <section class="screen with-bar" id="s-minute">
+      <h2 class="screen-title"><img src="assets/img/fluent/stopwatch.png" alt="">تحدي الدقيقة <small>أسئلة سريعة للفصل كلّه</small></h2>
+      <div class="minute" id="minute"></div>
+    </section>
+
+    <!-- 12) صندوق النجوم -->
+    <section class="screen with-bar" id="s-jar">
+      <h2 class="screen-title"><img src="assets/img/fluent/glowing-star.png" alt="">صندوق النجوم</h2>
+      <div class="jar-wrap">
+        <svg class="jar-svg" viewBox="0 0 600 720">
+          <defs><linearGradient id="jarG" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#efe7ff" stop-opacity=".25"/><stop offset="1" stop-color="#ffffff" stop-opacity=".6"/></linearGradient></defs>
+          <rect x="170" y="40" width="260" height="70" rx="22" fill="#7c4dff"/><rect x="170" y="40" width="260" height="22" rx="11" fill="#a07bff"/>
+          <path d="M190 110 h220 v40 q110 40 110 160 v300 q0 70 -70 70 h-300 q-70 0 -70 -70 v-300 q0 -120 110 -160 z" fill="url(#jarG)" stroke="#b9a0ea" stroke-width="8"/>
+          <path d="M120 330 q4 -80 70 -120" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".8"/>
+          <path d="M110 380 v180" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <div class="jar-stars" id="jar-stars"></div>
+        <div class="jar-count" id="jar-big">0</div>
+      </div>
+      <div class="jar-side">
+        <div class="panel">
+          <h3><img src="assets/img/fluent/trophy.png" alt="">هدف الجولة</h3>
+          <div class="goal" id="jar-goal"></div>
+          <div class="progress" style="margin-top:12px"><i id="jar-progress"></i></div>
+        </div>
+        <p class="note">النجوم تُجمع للفصل كلّه، فكلّ مشاركة تملأ الصندوق. لا يوجد ترتيبٌ للطالبات على الشاشة 💜</p>
+        <div class="row">
+          <button class="btn gold" id="jar-party"><img src="assets/img/fluent/party.png" alt="">احتفال جماعي</button>
+          <button class="btn sm ghost" id="jar-add">＋ نجمة للفصل</button>
+        </div>
+        <button class="btn sm ghost" id="jar-new-round" style="align-self:flex-start">إنهاء الجولة وبدء صندوق جديد</button>
+      </div>
+    </section>
+
+    <!-- 13) سور الحفظ -->
+    <section class="screen with-bar" id="s-surahs">
+      <h2 class="screen-title"><img src="assets/img/art/book.webp" alt="">سور الحفظ <small>تقرؤها المعلمة والطالبات — نجمة لا تتلو الآيات</small></h2>
+      <div class="surah-list" id="surah-list"></div>
+      <div class="surah-view" id="surah-view"></div>
+    </section>
+
+    <!-- 14) البطاقات المصوّرة -->
+    <section class="screen with-bar" id="s-cards">
+      <h2 class="screen-title"><img src="assets/img/art/gift.webp" alt="">البطاقات المصوّرة <small id="cards-count"></small></h2>
+      <div class="seg-filter cards-filter" id="cards-filter"></div>
+      <div class="pc-grid" id="pc-grid"></div>
+    </section>
+
+    <!-- نجمة المرافقة -->
+    <div id="dock" class="hidden"></div>
+    <div class="bubble" id="dock-bubble"></div>
+
+    <div id="layer"></div>
+    <div id="celebrate"></div>
+    <div id="toast"></div>
+  </div>
+</div>
+<div id="rotate-hint">📱↻<br>أديري الجهاز أفقيًا لتجربةٍ أجمل</div>
+
+<script src="quran-data.js"></script>
+<script src="content.js"></script>
+<script src="picture-cards.js"></script>
+<script src="audio-manifest.js"></script>
+<script src="najma.js"></script>
+<script src="store.js"></script>
+<script src="voice.js"></script>
+<script src="wheel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
